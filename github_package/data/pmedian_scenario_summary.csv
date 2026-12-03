@@ -1,0 +1,6 @@
+scenario,p,sites,wtd_mean_haul_km,mean_e85_dist_km,objective
+"p=5 (α=0.7, β=0.3)",5,Colusa; Kings; Orange; San Joaquin; Shasta,94.6,72.9,88.06
+"p=6 (α=0.7, β=0.3)",6,Colusa; Fresno; Los Angeles; San Diego; San Joaquin; Shasta,87.7,64.8,80.82
+"p=7 (α=0.7, β=0.3)",7,Colusa; Fresno; Los Angeles; San Diego; San Joaquin; San Luis Obispo; Shasta,80.0,63.3,75.0
+"p=7 sensitivity (α=0.5, β=0.5)",7,Alameda; Fresno; Los Angeles; Orange; San Diego; Shasta; Sutter,91.3,50.2,70.78
+"p=7 sensitivity (α=0.9, β=0.1)",7,Amador; Colusa; Kern; Lassen; Merced; Orange; Shasta,77.9,76.2,77.75
