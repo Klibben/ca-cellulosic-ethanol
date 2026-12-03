@@ -1,78 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>California Cellulosic Ethanol — Feedstock & Facility Siting</title>
+<meta charset="utf-8">
+<title>California Cellulosic Ethanol - Facility Siting</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; background:#0f1117; color:#e8e8e8; display:flex; flex-direction:column; height:100vh; }
-  header { background:#0f1117; border-bottom:1px solid #2a2d36; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
-  header h1 { font-size:17px; font-weight:600; color:#f0f0f0; letter-spacing:0.3px; }
-  header p  { font-size:12px; color:#888; margin-top:2px; }
-  .badge { background:#1e6b3c; color:#7defa8; font-size:11px; padding:4px 10px; border-radius:20px; font-weight:600; }
-  #main { display:flex; flex:1; overflow:hidden; }
-  #map { flex:1; }
-  #panel { width:320px; background:#161820; border-left:1px solid #2a2d36; overflow-y:auto; flex-shrink:0; }
-  #panel-header { padding:16px; border-bottom:1px solid #2a2d36; }
-  #panel-header h2 { font-size:13px; font-weight:600; color:#ccc; text-transform:uppercase; letter-spacing:1px; }
-  #panel-content { padding:16px; }
-  .stat-row { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; border-bottom:1px solid #1e2130; padding-bottom:10px; }
-  .stat-label { font-size:12px; color:#888; }
-  .stat-value { font-size:14px; font-weight:600; color:#f0f0f0; }
-  .plant-card { background:#1c1f2b; border-radius:8px; padding:14px; margin-bottom:10px; border:1px solid #2a2d36; cursor:pointer; transition:border-color 0.2s; }
-  .plant-card:hover { border-color:#3a7bd5; }
-  .plant-card h3 { font-size:13px; font-weight:600; color:#7cb8f0; margin-bottom:6px; }
-  .plant-card .detail { font-size:11px; color:#888; line-height:1.7; }
-  .plant-card .bdt { font-size:16px; font-weight:700; color:#f0f0f0; margin:6px 0 2px; }
-  .tag { display:inline-block; font-size:10px; padding:2px 7px; border-radius:10px; margin:2px; }
-  .tag-forestry { background:#1a3a28; color:#7defa8; }
-  .tag-ag { background:#3a2e10; color:#f0c060; }
-  .legend { background:#161820; border-radius:8px; padding:12px 14px; margin-top:14px; border:1px solid #2a2d36; }
-  .legend h4 { font-size:11px; color:#888; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
-  .legend-row { display:flex; align-items:center; gap:8px; margin-bottom:5px; font-size:11px; color:#aaa; }
-  .swatch { width:14px; height:14px; border-radius:3px; flex-shrink:0; }
-  .info-box { background:#1c1f2b; border:1px solid #2a2d36; border-radius:8px; padding:14px; font-size:12px; color:#aaa; line-height:1.6; }
-  footer { background:#0f1117; border-top:1px solid #2a2d36; padding:8px 24px; font-size:10px; color:#555; flex-shrink:0; }
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:system-ui,sans-serif;display:flex;height:100vh;}
+#panel{width:280px;min-width:280px;overflow-y:auto;background:#1a1a2e;color:#e0e0e0;padding:16px;}
+#panel h1{font-size:15px;color:#16a34a;margin-bottom:3px;}
+#panel .sub{font-size:11px;color:#9ca3af;margin-bottom:16px;}
+.plant-card{background:#16213e;border-left:3px solid #16a34a;border-radius:4px;padding:10px;margin-bottom:10px;cursor:pointer;transition:background 0.2s;}
+.plant-card:hover{background:#0f3460;}
+.plant-card h3{font-size:13px;color:#16a34a;}
+.plant-card p{font-size:11px;color:#9ca3af;margin-top:3px;}
+#map{flex:1;}
+.legend{background:white;padding:10px;border-radius:4px;box-shadow:0 1px 5px rgba(0,0,0,0.3);font-size:12px;line-height:1.6;}
+.legend b{display:block;margin-bottom:4px;}
+.swatch{display:inline-block;width:14px;height:10px;margin-right:5px;border:1px solid #aaa;vertical-align:middle;}
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>California Cellulosic Ethanol — Feedstock Supply & Facility Siting</h1>
-    <p>P-median ILP · 7 regional plants · α=0.7 feedstock haul + β=0.3 E85 demand · EPSG:4326</p>
-  </div>
-  <span class="badge">4.44M BDT / year statewide</span>
-</header>
-<div id="main">
-  <div id="map"></div>
-  <div id="panel">
-    <div id="panel-header"><h2>Plant Sites — p = 7</h2></div>
-    <div id="panel-content">
-      <div class="info-box" style="margin-bottom:14px;">Click a county or plant marker on the map for details. Click a card below to zoom to that plant.</div>
-      <div id="plant-cards"></div>
-      <div class="legend">
-        <h4>County Feedstock Supply (BDT/yr)</h4>
-        <div class="legend-row"><div class="swatch" style="background:#cde2fb"></div>&lt; 25,000</div>
-        <div class="legend-row"><div class="swatch" style="background:#9ec5f4"></div>25,000 – 50,000</div>
-        <div class="legend-row"><div class="swatch" style="background:#6da7ec"></div>50,000 – 75,000</div>
-        <div class="legend-row"><div class="swatch" style="background:#3987e5"></div>75,000 – 100,000</div>
-        <div class="legend-row"><div class="swatch" style="background:#256abf"></div>100,000 – 150,000</div>
-        <div class="legend-row"><div class="swatch" style="background:#184f95"></div>&gt; 150,000</div>
-        <div style="margin-top:10px; border-top:1px solid #2a2d36; padding-top:10px;">
-          <div class="legend-row"><div class="swatch" style="background:#f97316; border-radius:50%;"></div>E85 Station cluster</div>
-          <div class="legend-row"><div style="font-size:16px; line-height:14px;">★</div>Optimal plant site</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div id="panel">
+  <h1>CA Cellulosic Ethanol</h1>
+  <p class="sub">Capacitated P-Median &middot; 7 plants &middot; 2,000 BDT/day cap</p>
+  <div id="cards"></div>
 </div>
-<footer>Sources: USDA CDL 2025 · CAL FIRE FRAP FVEG · CAL FIRE FHSZ SRA · PAD-US 4.1 · DOE AFDC E85 Stations (Sep 2026) · Census TIGER Counties &nbsp;|&nbsp; Distances are Euclidean in EPSG:3310, not road-network</footer>
-
+<div id="map"></div>
 <script>
-const COUNTIES = {
+const COUNTIES={
 "type": "FeatureCollection",
 "name": "feedstock_counties",
 "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
@@ -138,142 +95,56 @@ const COUNTIES = {
 ]
 }
 ;
-const PLANTS   = {
+const PLANTS={
 "type": "FeatureCollection",
 "name": "plant_locations",
 "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
 "features": [
-{"type":"Feature","properties":{"plant_id":1,"site_county":"Colusa","x_3310":-193045.8,"y_3310":131337.1,"lon":-122.23667,"lat":39.17744,"n_supply_counties":13,"supply_counties":"Butte; Colusa; Glenn; Lake; Mendocino; Napa; Nevada; Placer; Sierra; Sonoma; Sutter; Yolo; Yuba","assigned_BDT_yr":1224614,"assigned_BDT_day":3499,"share_of_state_supply_pct":27.6,"ag_residue_BDT_yr":527958,"forestry_BDT_yr":696656,"wtd_mean_haul_km":69.1,"max_haul_km":154.7,"n_e85_stations_served":17,"mean_e85_dist_km":66.1},"geometry":{"type":"Point","coordinates":[-122.23667,39.17744]}},
-{"type":"Feature","properties":{"plant_id":2,"site_county":"Shasta","x_3310":-172394.9,"y_3310":307119.8,"lon":-122.04132,"lat":40.76364,"n_supply_counties":9,"supply_counties":"Del Norte; Humboldt; Lassen; Modoc; Plumas; Shasta; Siskiyou; Tehama; Trinity","assigned_BDT_yr":1161517,"assigned_BDT_day":3319,"share_of_state_supply_pct":26.2,"ag_residue_BDT_yr":70718,"forestry_BDT_yr":1090799,"wtd_mean_haul_km":98.0,"max_haul_km":189.8,"n_e85_stations_served":5,"mean_e85_dist_km":80.4},"geometry":{"type":"Point","coordinates":[-122.04132,40.76364]}},
-{"type":"Feature","properties":{"plant_id":3,"site_county":"San Joaquin","x_3310":-111615.1,"y_3310":-8358.3,"lon":-121.27165,"lat":37.93444,"n_supply_counties":17,"supply_counties":"Alameda; Alpine; Amador; Calaveras; Contra Costa; El Dorado; Marin; Merced; Sacramento; San Francisco; San Joaquin; San Mateo; Santa Clara; Santa Cruz; Solano; Stanislaus; Tuolumne","assigned_BDT_yr":620780,"assigned_BDT_day":1774,"share_of_state_supply_pct":14.0,"ag_residue_BDT_yr":129112,"forestry_BDT_yr":491668,"wtd_mean_haul_km":81.4,"max_haul_km":146.6,"n_e85_stations_served":122,"mean_e85_dist_km":76.4},"geometry":{"type":"Point","coordinates":[-121.27165,37.93444]}},
-{"type":"Feature","properties":{"plant_id":4,"site_county":"Fresno","x_3310":30902.6,"y_3310":-139758.8,"lon":-119.65338,"lat":36.75859,"n_supply_counties":8,"supply_counties":"Fresno; Inyo; Kings; Madera; Mariposa; Mono; San Benito; Tulare","assigned_BDT_yr":571328,"assigned_BDT_day":1632,"share_of_state_supply_pct":12.9,"ag_residue_BDT_yr":139969,"forestry_BDT_yr":431359,"wtd_mean_haul_km":70.8,"max_haul_km":202.6,"n_e85_stations_served":27,"mean_e85_dist_km":36.3},"geometry":{"type":"Point","coordinates":[-119.65338,36.75859]}},
-{"type":"Feature","properties":{"plant_id":5,"site_county":"San Luis Obispo","x_3310":-36564.3,"y_3310":-292115.9,"lon":-120.40287,"lat":35.38717,"n_supply_counties":3,"supply_counties":"Monterey; San Luis Obispo; Santa Barbara","assigned_BDT_yr":347092,"assigned_BDT_day":992,"share_of_state_supply_pct":7.8,"ag_residue_BDT_yr":20572,"forestry_BDT_yr":326520,"wtd_mean_haul_km":64.4,"max_haul_km":119.0,"n_e85_stations_served":23,"mean_e85_dist_km":103.9},"geometry":{"type":"Point","coordinates":[-120.40287,35.38717]}},
-{"type":"Feature","properties":{"plant_id":6,"site_county":"Los Angeles","x_3310":163319.8,"y_3310":-409033.8,"lon":-118.22486,"lat":34.32093,"n_supply_counties":5,"supply_counties":"Kern; Los Angeles; Orange; San Bernardino; Ventura","assigned_BDT_yr":320255,"assigned_BDT_day":915,"share_of_state_supply_pct":7.2,"ag_residue_BDT_yr":38472,"forestry_BDT_yr":281783,"wtd_mean_haul_km":103.6,"max_haul_km":196.5,"n_e85_stations_served":360,"mean_e85_dist_km":57.4},"geometry":{"type":"Point","coordinates":[-118.22486,34.32093]}},
-{"type":"Feature","properties":{"plant_id":7,"site_county":"San Diego","x_3310":305292.0,"y_3310":-547974.6,"lon":-116.73469,"lat":33.03422,"n_supply_counties":3,"supply_counties":"Imperial; Riverside; San Diego","assigned_BDT_yr":193916,"assigned_BDT_day":554,"share_of_state_supply_pct":4.4,"ag_residue_BDT_yr":44406,"forestry_BDT_yr":149511,"wtd_mean_haul_km":53.3,"max_haul_km":128.0,"n_e85_stations_served":105,"mean_e85_dist_km":65.0},"geometry":{"type":"Point","coordinates":[-116.73469,33.03422]}}
+{"type":"Feature","properties":{"plant_id":1,"site_county":"Butte","x_3310":-137245.0,"y_3310":184573.2,"lon":-121.600709,"lat":39.666569,"assigned_BDT_yr":681853,"assigned_BDT_day":1948,"n_supply_counties":6,"supply_counties":"Butte;Lassen;Plumas;Sierra;Tehama;Yuba","n_e85_stations_served":8,"wtd_mean_haul_km":72.6},"geometry":{"type":"Point","coordinates":[-121.600709,39.666569]}},
+{"type":"Feature","properties":{"plant_id":2,"site_county":"Kern","x_3310":115407.5,"y_3310":-296259.8,"lon":-118.729119,"lat":35.343594,"assigned_BDT_yr":617648,"assigned_BDT_day":1764,"n_supply_counties":7,"supply_counties":"Inyo;Kern;Kings;San Luis Obispo;Santa Barbara;Tulare;Ventura","n_e85_stations_served":53,"wtd_mean_haul_km":87.3},"geometry":{"type":"Point","coordinates":[-118.729119,35.343594]}},
+{"type":"Feature","properties":{"plant_id":3,"site_county":"Lake","x_3310":-237831.3,"y_3310":123845.7,"lon":-122.752779,"lat":39.099451,"assigned_BDT_yr":649834,"assigned_BDT_day":1856,"n_supply_counties":6,"supply_counties":"Colusa;Glenn;Lake;Marin;Mendocino;Sonoma","n_e85_stations_served":6,"wtd_mean_haul_km":55.2},"geometry":{"type":"Point","coordinates":[-122.752779,39.099451]}},
+{"type":"Feature","properties":{"plant_id":4,"site_county":"Merced","x_3310":-63682.5,"y_3310":-91431.5,"lon":-120.7184,"lat":37.191709,"assigned_BDT_yr":734870,"assigned_BDT_day":2099,"n_supply_counties":10,"supply_counties":"Fresno;Madera;Mariposa;Merced;Mono;Monterey;San Benito;Santa Clara;Santa Cruz;Stanislaus","n_e85_stations_served":56,"wtd_mean_haul_km":89.7},"geometry":{"type":"Point","coordinates":[-120.7184,37.191709]}},
+{"type":"Feature","properties":{"plant_id":5,"site_county":"Orange","x_3310":207636.6,"y_3310":-476652.4,"lon":-117.760692,"lat":33.703007,"assigned_BDT_yr":281447,"assigned_BDT_day":804,"n_supply_counties":6,"supply_counties":"Imperial;Los Angeles;Orange;Riverside;San Bernardino;San Diego","n_e85_stations_served":440,"wtd_mean_haul_km":139.5},"geometry":{"type":"Point","coordinates":[-117.760692,33.703007]}},
+{"type":"Feature","properties":{"plant_id":6,"site_county":"Sacramento","x_3310":-117199.5,"y_3310":48930.3,"lon":-121.344516,"lat":38.449051,"assigned_BDT_yr":745536,"assigned_BDT_day":2130,"n_supply_counties":17,"supply_counties":"Alameda;Alpine;Amador;Calaveras;Contra Costa;El Dorado;Napa;Nevada;Placer;Sacramento;San Francisco;San Joaquin;San Mateo;Solano;Sutter;Tuolumne;Yolo","n_e85_stations_served":91,"wtd_mean_haul_km":78.0},"geometry":{"type":"Point","coordinates":[-121.344516,38.449051]}},
+{"type":"Feature","properties":{"plant_id":7,"site_county":"Shasta","x_3310":-172394.9,"y_3310":307119.8,"lon":-122.041324,"lat":40.763638,"assigned_BDT_yr":728311,"assigned_BDT_day":2080,"n_supply_counties":6,"supply_counties":"Del Norte;Humboldt;Modoc;Shasta;Siskiyou;Trinity","n_e85_stations_served":5,"wtd_mean_haul_km":94.0},"geometry":{"type":"Point","coordinates":[-122.041324,40.763638]}}
 ]
 }
 ;
-
-const map = L.map('map', { center:[37.5,-119.5], zoom:6, zoomControl:true });
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-  attribution:'Tiles &copy; Esri', maxZoom:19
-}).addTo(map);
-
-function bdt_color(v) {
-  if (v > 150000) return '#184f95';
-  if (v > 100000) return '#256abf';
-  if (v > 75000)  return '#3987e5';
-  if (v > 50000)  return '#6da7ec';
-  if (v > 25000)  return '#9ec5f4';
-  return '#cde2fb';
-}
-
-function fmt(n) { return n ? n.toLocaleString() : '0'; }
-
-// Counties layer
-L.geoJSON(COUNTIES, {
-  style: f => ({
-    fillColor: bdt_color(f.properties.total_BDT_yr),
-    fillOpacity: 0.75, color:'#0f1117', weight:0.8
-  }),
-  onEachFeature: (f,l) => {
-    const p = f.properties;
-    const pct = p.total_BDT_yr ? Math.round(100*p.forestry_BDT_yr/p.total_BDT_yr) : 0;
-    l.bindPopup(`
-      <div style="font-family:Segoe UI,Arial;min-width:200px;">
-        <div style="font-weight:700;font-size:15px;margin-bottom:8px;">${p.NAME} County</div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-          <span style="color:#888;font-size:12px;">Total feedstock</span>
-          <span style="font-weight:600;">${fmt(Math.round(p.total_BDT_yr))} BDT/yr</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-          <span style="color:#888;font-size:12px;">Forestry residue</span>
-          <span style="color:#7defa8;">${fmt(Math.round(p.forestry_BDT))} BDT/yr</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-          <span style="color:#888;font-size:12px;">Ag residue</span>
-          <span style="color:#f0c060;">${fmt(Math.round(p.total_ag_residue_BDT))} BDT/yr</span>
-        </div>
-        <div style="background:#1c1f2b;border-radius:4px;padding:6px;font-size:11px;color:#aaa;">
-          ${pct}% forestry / ${100-pct}% agricultural
-        </div>
-      </div>`);
-    l.on('mouseover', () => l.setStyle({fillOpacity:0.95, weight:1.5, color:'#7cb8f0'}));
-    l.on('mouseout',  () => l.setStyle({fillOpacity:0.75, weight:0.8,  color:'#0f1117'}));
-    l.on('popupclose',() => l.setStyle({fillOpacity:0.75, weight:0.8,  color:'#0f1117'}));
+const map=L.map('map').setView([37.5,-119.5],6);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:19}).addTo(map);
+const bins=[0,25000,50000,75000,100000,150000,Infinity];
+const cols=['#cde2fb','#9ec5f4','#6da7ec','#3987e5','#256abf','#184f95'];
+function gc(v){for(let i=0;i<bins.length-1;i++)if(v<bins[i+1])return cols[i];return cols[cols.length-1];}
+L.geoJSON(COUNTIES,{
+  style:f=>({fillColor:gc(f.properties.total_BDT_yr||0),weight:0.8,color:'#fff',fillOpacity:0.85}),
+  onEachFeature:(f,l)=>{
+    const p=f.properties;
+    const fp=p.total_BDT_yr?Math.round(100*p.forestry_BDT/p.total_BDT_yr):0;
+    const ap=p.total_BDT_yr?Math.round(100*p.total_ag_residue_BDT/p.total_BDT_yr):0;
+    l.bindPopup('<b>'+p.NAME+' County</b><br>Total: '+(p.total_BDT_yr||0).toLocaleString()+' BDT/yr<br>Forestry: '+fp+'% | Ag: '+ap+'%');
   }
 }).addTo(map);
-
-// Plant markers
-const plantLayers = {};
-const plantIcon = L.divIcon({
-  html:'<div style="width:16px;height:16px;border-radius:50%;background:#22c55e;border:3px solid #fff;box-shadow:0 0 8px rgba(0,0,0,0.6);"></div>',
-  iconSize:[16,16], iconAnchor:[8,8], className:''
+const icon=L.divIcon({html:'<div style="width:16px;height:16px;border-radius:50%;background:#16a34a;border:3px solid #fff;box-shadow:0 0 8px rgba(0,0,0,0.6);"></div>',iconSize:[16,16],iconAnchor:[8,8],className:''});
+const cards=document.getElementById('cards');
+PLANTS.features.forEach((f,i)=>{
+  const p=f.properties;
+  const ll=[f.geometry.coordinates[1],f.geometry.coordinates[0]];
+  const mk=L.marker(ll,{icon}).addTo(map);
+  mk.bindPopup('<b>'+p.site_county+' County</b><br>Supply: '+(p.assigned_BDT_yr||0).toLocaleString()+' BDT/yr ('+p.assigned_BDT_day+' BDT/day)<br>Counties: '+p.n_supply_counties+'<br>E85 stations: '+p.n_e85_stations_served+'<br>Avg haul: '+p.wtd_mean_haul_km+' km');
+  const c=document.createElement('div');
+  c.className='plant-card';
+  c.innerHTML='<h3>Plant '+(i+1)+': '+p.site_county+'</h3><p>'+(p.assigned_BDT_yr||0).toLocaleString()+' BDT/yr &middot; '+p.n_e85_stations_served+' E85 stations</p>';
+  c.onclick=()=>{map.setView(ll,9);mk.openPopup();};
+  cards.appendChild(c);
 });
-PLANTS.features.forEach(f => {
-  const p = f.properties;
-  const coords = [f.geometry.coordinates[1], f.geometry.coordinates[0]];
-  const mix_f = Math.round(100*p.forestry_BDT_yr/p.assigned_BDT_yr);
-  const mix_a = 100 - mix_f;
-  const marker = L.marker(coords, {icon: plantIcon}).addTo(map);
-  marker.bindPopup(`
-    <div style="font-family:Segoe UI,Arial;min-width:220px;">
-      <div style="font-weight:700;font-size:15px;margin-bottom:2px;">Plant ${p.plant_id} — ${p.site_county}</div>
-      <div style="font-size:11px;color:#888;margin-bottom:10px;">${p.supply_counties}</div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-        <span style="color:#888;font-size:12px;">Total supply</span>
-        <span style="font-weight:700;font-size:14px;">${fmt(p.assigned_BDT_yr)} BDT/yr</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-        <span style="color:#888;font-size:12px;">Daily throughput</span>
-        <span>${fmt(p.assigned_BDT_day)} BDT/day</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-        <span style="color:#888;font-size:12px;">State supply share</span>
-        <span>${p.share_of_state_supply_pct}%</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-        <span style="color:#888;font-size:12px;">Mean haul distance</span>
-        <span>${p.wtd_mean_haul_km} km</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-        <span style="color:#888;font-size:12px;">E85 stations served</span>
-        <span>${p.n_e85_stations_served}</span>
-      </div>
-      <div style="background:#1c1f2b;border-radius:4px;padding:6px;font-size:11px;color:#aaa;">
-        ${mix_f}% forestry / ${mix_a}% agricultural
-      </div>
-    </div>`);
-  plantLayers[p.plant_id] = { marker, coords };
-});
-
-// Side panel cards
-const cards = document.getElementById('plant-cards');
-PLANTS.features.forEach(f => {
-  const p = f.properties;
-  const mix_f = Math.round(100*p.forestry_BDT_yr/p.assigned_BDT_yr);
-  const mix_a = 100 - mix_f;
-  const card = document.createElement('div');
-  card.className = 'plant-card';
-  card.innerHTML = `
-    <h3>Plant ${p.plant_id} — ${p.site_county}</h3>
-    <div class="bdt">${fmt(p.assigned_BDT_yr)} BDT/yr</div>
-    <div class="detail">
-      ${p.assigned_BDT_day} BDT/day &nbsp;·&nbsp; ${p.share_of_state_supply_pct}% of state<br>
-      Haul: ${p.wtd_mean_haul_km} km avg · ${p.max_haul_km} km max<br>
-      E85 stations served: ${p.n_e85_stations_served}
-    </div>
-    <div style="margin-top:8px;">
-      <span class="tag tag-forestry">🌲 ${mix_f}% forestry</span>
-      <span class="tag tag-ag">🌾 ${mix_a}% ag</span>
-    </div>`;
-  card.onclick = () => {
-    const layer = plantLayers[p.plant_id];
-    map.setView(layer.coords, 8, {animate:true});
-    layer.marker.openPopup();
-  };
-  cards.appendChild(card);
-});
+const leg=L.control({position:'bottomright'});
+leg.onAdd=()=>{
+  const d=L.DomUtil.create('div','legend');
+  const lbl=['<25k','25-50k','50-75k','75-100k','100-150k','>150k'];
+  d.innerHTML='<b>Feedstock (BDT/yr)</b>'+cols.map((c,i)=>'<div><span class="swatch" style="background:'+c+'"></span>'+lbl[i]+'</div>').join('');
+  return d;
+};
+leg.addTo(map);
 </script>
 </body>
 </html>

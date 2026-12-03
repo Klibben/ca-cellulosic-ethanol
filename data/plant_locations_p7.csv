@@ -1,8 +1,8 @@
-plant_id,site_county,x_3310,y_3310,lon,lat,n_supply_counties,supply_counties,assigned_BDT_yr,assigned_BDT_day,share_of_state_supply_pct,ag_residue_BDT_yr,forestry_BDT_yr,wtd_mean_haul_km,max_haul_km,n_e85_stations_served,mean_e85_dist_km
-1,Colusa,-193045.8,131337.1,-122.23667,39.17744,13,Butte; Colusa; Glenn; Lake; Mendocino; Napa; Nevada; Placer; Sierra; Sonoma; Sutter; Yolo; Yuba,1224614,3499,27.6,527958,696656,69.1,154.7,17,66.1
-2,Shasta,-172394.9,307119.8,-122.04132,40.76364,9,Del Norte; Humboldt; Lassen; Modoc; Plumas; Shasta; Siskiyou; Tehama; Trinity,1161517,3319,26.2,70718,1090799,98.0,189.8,5,80.4
-3,San Joaquin,-111615.1,-8358.3,-121.27165,37.93444,17,Alameda; Alpine; Amador; Calaveras; Contra Costa; El Dorado; Marin; Merced; Sacramento; San Francisco; San Joaquin; San Mateo; Santa Clara; Santa Cruz; Solano; Stanislaus; Tuolumne,620780,1774,14.0,129112,491668,81.4,146.6,122,76.4
-4,Fresno,30902.6,-139758.8,-119.65338,36.75859,8,Fresno; Inyo; Kings; Madera; Mariposa; Mono; San Benito; Tulare,571328,1632,12.9,139969,431359,70.8,202.6,27,36.3
-5,San Luis Obispo,-36564.3,-292115.9,-120.40287,35.38717,3,Monterey; San Luis Obispo; Santa Barbara,347092,992,7.8,20572,326520,64.4,119.0,23,103.9
-6,Los Angeles,163319.8,-409033.8,-118.22486,34.32093,5,Kern; Los Angeles; Orange; San Bernardino; Ventura,320255,915,7.2,38472,281783,103.6,196.5,360,57.4
-7,San Diego,305292.0,-547974.6,-116.73469,33.03422,3,Imperial; Riverside; San Diego,193916,554,4.4,44406,149511,53.3,128.0,105,65.0
+plant_id,site_county,x_3310,y_3310,lon,lat,assigned_BDT_yr,assigned_BDT_day,n_supply_counties,supply_counties,n_e85_stations_served,wtd_mean_haul_km
+1,Butte,-137245.0,184573.2,-121.600709,39.666569,681853,1948,6,Butte;Lassen;Plumas;Sierra;Tehama;Yuba,8,72.6
+2,Kern,115407.5,-296259.8,-118.729119,35.343594,617648,1764,7,Inyo;Kern;Kings;San Luis Obispo;Santa Barbara;Tulare;Ventura,53,87.3
+3,Lake,-237831.3,123845.7,-122.752779,39.099451,649834,1856,6,Colusa;Glenn;Lake;Marin;Mendocino;Sonoma,6,55.2
+4,Merced,-63682.5,-91431.5,-120.7184,37.191709,734870,2099,10,Fresno;Madera;Mariposa;Merced;Mono;Monterey;San Benito;Santa Clara;Santa Cruz;Stanislaus,56,89.7
+5,Orange,207636.6,-476652.4,-117.760692,33.703007,281447,804,6,Imperial;Los Angeles;Orange;Riverside;San Bernardino;San Diego,440,139.5
+6,Sacramento,-117199.5,48930.3,-121.344516,38.449051,745536,2130,17,Alameda;Alpine;Amador;Calaveras;Contra Costa;El Dorado;Napa;Nevada;Placer;Sacramento;San Francisco;San Joaquin;San Mateo;Solano;Sutter;Tuolumne;Yolo,91,78.0
+7,Shasta,-172394.9,307119.8,-122.041324,40.763638,728311,2080,6,Del Norte;Humboldt;Modoc;Shasta;Siskiyou;Trinity,5,94.0
