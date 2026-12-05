@@ -190,4 +190,4 @@ Python (geopandas, pandas, numpy, scipy, matplotlib, PuLP, HiGHS), ArcGIS Pro 3.
 
 Trevor McKibben, Cal Poly San Luis Obispo | thmckibben@gmail.com
 
-© 2026 Trevor McKibben. All rights reserved. No part of this repository may be reproduced or distributed without the author's written permission. Generative AI tools helped collect data, write the p-median model code and build the data visualizations. The ideas, arguments, research and conclusions are the author's.
+© 2026 Trevor McKibben. 
