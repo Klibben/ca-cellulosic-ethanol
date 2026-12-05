@@ -1,6 +1,6 @@
 # California Cellulosic Ethanol - Feedstock Mapping and Facility Siting
 
-Interactive map: https://Klibben.github.io/ca-cellulosic-ethanol/
+Interactive map: https://klibben.github.io/ca-cellulosic-ethanol/
 
 ## Overview
 4.44 million BDT/year of defensible cellulosic feedstock mapped across California
