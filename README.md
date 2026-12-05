@@ -2,7 +2,7 @@
 
 Data and code behind *Cellulosic Ethanol Infrastructure in California: Comprehensive Business Analysis* (Trevor McKibben, December 2026).
 
-**Interactive map:** https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO-NAME/
+**Interactive map:** https://klibben.github.io/ca-cellulosic-ethanol/
 
 The study asks three questions:
 
